@@ -11,7 +11,11 @@ import {
   nextCoveredInterval,
 } from "./query.js";
 import { addOpenDays, openDayCount } from "./schedule-days.js";
-import type { Schedule, QueryArrival } from "./schedule-types.js";
+import type {
+  Schedule,
+  ScheduleChanges,
+  QueryArrival,
+} from "./schedule-types.js";
 import { scheduleTimeline } from "./schedule-timeline.js";
 import { validate } from "./semantic-validation.js";
 
@@ -48,7 +52,7 @@ export function scheduleQueries(
       firstAvailableSlot(document, lasting, { ...read, ...options, from }),
     openSlots: (from, to, options) =>
       availableSlots(document, { ...read, ...options, from, to }, options),
-    changesTo: (next, from, to, options) => {
+    changesTo: (next, from, to, options): ScheduleChanges => {
       const source = withEvaluationOptions({ cascade: document }, read);
       const changed = coverageChanges(source, next, { ...options, from, to });
       return { opened: changed.added, closed: changed.removed };

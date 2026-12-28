@@ -6,6 +6,7 @@ import { explainRota } from "./explain.js";
 import { refuse, unknownValueIn } from "./horizon-guard.js";
 import { resolve } from "./resolve.js";
 import { validate, type ValidationOptions } from "./semantic-validation.js";
+import type { ValuedStream } from "./valued-stream.js";
 
 /** Creates rota queries using the same evaluation settings. */
 export function rotaQueries<V>(
@@ -21,7 +22,7 @@ export function rotaQueries<V>(
       from: Temporal.ZonedDateTime,
       to?: Temporal.ZonedDateTime,
       options?: EvaluationOptions,
-    ) => {
+    ): ValuedStream<V> => {
       const context =
         to === undefined
           ? { ...read, ...options, from }
