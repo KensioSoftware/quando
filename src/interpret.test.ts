@@ -7,6 +7,7 @@ import {
 } from "@kensio/smartass";
 import { describe, it } from "vitest";
 
+import type { Context } from "./context.js";
 import { intervals } from "./interpret.js";
 import { parseRule } from "./parse.js";
 import type { RuleData } from "./rule.js";
@@ -1063,4 +1064,3 @@ describe("reading a rule as intervals", () => {
     });
   });
 });
-import type { Context } from "./context.js";

@@ -51,6 +51,7 @@ describe("canonical rule laws", () => {
       const law = fc.property(rules(3), (rule) => {
         // When canonicalisation simplifies and reorders the document.
         const normalized = canonical(rule);
+
         // Then its intervals are unchanged and a second pass changes nothing.
         expect(endpoints(intervals(normalized, context))).toStrictEqual(
           endpoints(intervals(rule, context)),
@@ -82,6 +83,7 @@ describe("the counterexamples that got away", () => {
     // because the complements either side of it coalesced them and the bare
     // rule did not.
     const normalized = canonical(rule);
+
     expect(endpoints(intervals(normalized, context))).toStrictEqual(
       endpoints(intervals(rule, context)),
     );

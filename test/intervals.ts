@@ -72,7 +72,7 @@ export function metered(source: Iterable<Interval>): {
   let pulls = 0;
   return {
     stream: {
-      *[Symbol.iterator]() {
+      *[Symbol.iterator](): Generator<Interval> {
         for (const interval of source) {
           pulls++;
           yield interval;

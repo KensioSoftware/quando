@@ -22,6 +22,7 @@ describe("interval algebra laws", () => {
           // When operands are reordered, regrouped or repeated.
           const ab = [...operation(a, b)];
           const bc = [...operation(b, c)];
+
           // Then each algebraic identity preserves the complete interval set.
           expect(endpoints(ab)).toStrictEqual(endpoints(operation(b, a)));
           expect(endpoints(operation(ab, c))).toStrictEqual(
@@ -42,6 +43,7 @@ describe("interval algebra laws", () => {
       const notB = [...complement(b)];
       const joined = union(a, b);
       const common = intersect(a, b);
+
       // Then exchanging union and intersection gives the same intervals.
       expect(endpoints(complement(joined))).toStrictEqual(
         endpoints(intersect(notA, notB)),

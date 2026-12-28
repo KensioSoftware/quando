@@ -228,6 +228,13 @@
       }
     },
     {
+      // ── Type contracts ──────────────────────────────────
+      // Each binding here exists for its type annotation, which `build:check`
+      // verifies. `void` marks it as used, as `noUnusedLocals` requires.
+      "files": ["test/public-types.ts", "test/dx-types.ts"],
+      "rules": { "typescript/no-meaningless-void-operator": "off" }
+    },
+    {
       // ── Build scripts (stdout is the interface) ─────────
       "files": ["scripts/**/*.ts"],
       "rules": { "eslint/no-console": "off" }
